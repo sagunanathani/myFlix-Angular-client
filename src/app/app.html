@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ title() }}</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 2rem;
+        background: #f4f4f4;
+      }
+      h1 {
+        color: #333;
+      }
+      .movie-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .movie-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        width: 200px;
+        padding: 1rem;
+        transition: transform 0.2s;
+      }
+      .movie-card:hover {
+        transform: scale(1.05);
+      }
+      .movie-title {
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+      }
+      .movie-description {
+        font-size: 0.9rem;
+        color: #555;
+      }
+      .loading,
+      .error {
+        margin-top: 2rem;
+        font-style: italic;
+        color: #888;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <!-- Title -->
+      <h1>{{ title() }}</h1>
+
+      <!-- Movies -->
+      <div *ngIf="movies().length > 0; else loading" class="movie-container">
+        <div *ngFor="let movie of movies()" class="movie-card">
+          <div class="movie-title">{{ movie.Title }}</div>
+          <div class="movie-description">{{ movie.Description }}</div>
+        </div>
+      </div>
+
+      <!-- Loading message -->
+      <ng-template #loading>
+        <p class="loading">Loading movies...</p>
+      </ng-template>
+    </div>
+  </body>
+</html>
