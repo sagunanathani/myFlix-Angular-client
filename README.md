@@ -67,9 +67,22 @@ DELETE /users/:username/movies/:movieId – remove a movie from favorites
 
 Backend API hosted on Render: https://myflix-movie-api-2r07.onrender.com
 
+## Features
+
+- **User Registration:** Users can sign up with username, password, email, and birthday.
+- **User Login:** Users can log in to access the movie catalog.
+- **Reactive Login State:** Movies are displayed only to logged-in users.
+- **Movie Display:** Fetches and displays movies from the backend API using Angular Signals.
+- **Responsive Design:** Registration and login dialogs are responsive on desktop and mobile.
+- **Notifications:** Uses Angular Material SnackBar to show success/error messages.
+
 4. Technologies Used
    Angular 20+ (Standalone components)
    RxJS for asynchronous operations
    HttpClientModule for API calls
    SCSS for styling
    LocalStorage for token and session management
+   Angular Material (Dialog, Card, Form Field, Button)
+   Angular Signals for reactive state management
+   TypeScript, HTML, SCSS
+   FetchApiDataService for API integration

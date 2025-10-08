@@ -1,1 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
+// 🔹 Always put @use statements at the very top
+@use '@angular/material' as mat;
+
+// Optional: import other variables or mixins here
+// @import 'variables';
+// @import 'mixins';
+
+// Apply a single Angular Material theme
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+// Global body styles
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  height: 100%;
+}
+
+// Ensure html also fills height
+html {
+  height: 100%;
+}

@@ -32,6 +32,7 @@ export class FetchApiDataService {
 
   // 1️⃣ User Registration
   userRegistration(userDetails: { username: string; password: string; email: string }): Observable<any> {
+    console.log('Registering userDetails:', userDetails);
     console.log('Registering user:', userDetails.username);
     return this.http.post(apiUrl + 'users', userDetails)
       .pipe(catchError(this.handleError));
@@ -39,6 +40,7 @@ export class FetchApiDataService {
 
   // 2️⃣ User Login
   userLogin(credentials: { username: string; password: string }): Observable<any> {
+    console.log('Logging in credentials:', credentials);
     console.log('Logging in user:', credentials.username);
     return this.http.post(apiUrl + 'login', credentials)
       .pipe(
