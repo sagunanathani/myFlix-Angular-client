@@ -1,115 +1,187 @@
-# myFlix Angular Client
+# 🎬 myFlix Angular Client
 
-A modern Angular frontend for the **myFlix Movie App**, which interacts with a REST API backend to display movies, directors, genres, and user data. This client allows users to register, login, manage their favorite movies, and explore detailed movie information.
-
----
-
-## Features
-
-- **User Authentication**
-
-  - User registration
-  - User login with JWT token storage
-  - Session persistence via localStorage
-
-- **Movie Data**
-
-  - View all movies
-  - View details of a single movie
-  - Explore movie genres and directors
-
-- **User Management**
-
-  - Retrieve user information
-  - Edit user profile
-  - Delete user account
-  - Add or remove favorite movies
-
-- **API Integration**
-  - Fully connected to hosted backend API
-  - Handles all CRUD operations for movies and users
-  - Includes error handling for failed API calls
+A modern Angular frontend for the **myFlix Movie App**, which interacts with a REST API backend to display movies, directors, genres, and user data.  
+This client allows users to register, log in, manage their favorite movies, and explore detailed movie information.
 
 ---
 
-## Installation
+## 🚀 Features
 
-1. Clone the repository:
+### 🔐 User Authentication
+
+- User registration
+- User login with JWT token storage
+- Session persistence via `localStorage`
+
+### 🎞️ Movie Data
+
+- View all movies
+- View details of a single movie
+- Explore movie genres and directors
+
+### 👤 User Management
+
+- Retrieve user information
+- Edit user profile
+- Delete user account
+- Add or remove favorite movies
+
+### 🌐 API Integration
+
+- Fully connected to hosted backend API
+- Handles all CRUD operations for movies and users
+- Includes error handling for failed API calls
+
+---
+
+## ⚙️ Installation
+
+### 1️⃣ Clone the repository
 
 ```bash
 git clone https://github.com/sagunanathani/myFlix-Angular-client.git
+cd myFlix-Angular-client
+
+Run the Angular development server
+ng serve
+or
+ng serve --open
+Then open your browser at http://localhost:4200
+
+🎯 API Endpoints
+The frontend connects to the following backend endpoints:
+
+👥 User
+Method	    Endpoint	        Description
+POST	    /users	            Register a new user
+POST	    /login	            User login
+GET	        /users/:username	Get user info
+PUT	        /users/:username	Edit user info
+DELETE	    /users/:username    Delete user
 ```
 
-2. Run the Angular development server:
-   ng serve
-   ng serve --open
-   Open browser at http://localhost:4200.
+🎬 Movies
+Method Endpoint Description
+GET /movies - Fetch all movies
+GET /movies/:title - Fetch a single movie
+GET /directors/:name - Get director info
+GET /genres/:name - Get genre info
 
-3. API Endpoints
-   The frontend connects to the following backend endpoints:
-   User
-   POST /users – register a new user
-   POST /login – user login
-   GET /users/:username – get user info
-   PUT /users/:username – edit user info
-   DELETE /users/:username – delete user
+❤️ Favorites
+Method Endpoint Description
+GET /users/:username/movies - Get favorite movies
+POST /users/:username/movies/:movieId - Add movie to favorites
+DELETE /users/:username/movies/:movieId - Remove movie from favorites
 
-Movies
-GET /movies – fetch all movies
-GET /movies/:title – fetch a single movie
-GET /directors/:name – get director info
-GET /genres/:name – get genre info
+Backend API hosted on Render:
+👉 https://myflix-movie-api-2r07.onrender.com
 
-Favorites
-GET /users/:username/movies – get favorite movies
-POST /users/:username/movies/:movieId – add a movie to favorites
-DELETE /users/:username/movies/:movieId – remove a movie from favorites
+🧱 Features Overview:
+🧩 MovieCard Component
+Created a standalone MovieCard component.
+Uses FetchApiDataService to fetch all movies dynamically.
+Displays movies using Angular Material’s MatCard layout.
+Implements responsive, scrollable movie grid.
+Uses \*ngFor to loop over movie data.
+Includes dialog and close button for enhanced UX.
 
-Backend API hosted on Render: https://myflix-movie-api-2r07.onrender.com
+🏠 Welcome Page & Routing
+Added a standalone WelcomePage component as the landing page.
+Implemented Sign Up and Login dialogs with Angular Material.
+Configured routes for /welcome and /movies with a default redirect.
+Integrated RouterOutlet for dynamic navigation.
+Designed a responsive, animated welcome page with floating movie icons.
+Ensured consistent, modern UI design with SCSS styling.
 
-## Features
+🧰 Technologies Used
+Angular 20+ (Standalone Components)
+RxJS for asynchronous operations
+HttpClientModule for API communication
+SCSS for styling
+Angular Material (Dialog, Card, FormField, Button)
+Angular Signals for reactive state management
+LocalStorage for token/session persistence
+TypeScript, HTML, SCSS
+FetchApiDataService for backend integration
 
-- **User Registration:** Users can sign up with username, password, email, and birthday.
-- **User Login:** Users can log in to access the movie catalog.
-- **Reactive Login State:** Movies are displayed only to logged-in users.
-- **Movie Display:** Fetches and displays movies from the backend API using Angular Signals.
-- **Responsive Design:** Registration and login dialogs are responsive on desktop and mobile.
-- **Notifications:** Uses Angular Material SnackBar to show success/error messages.
-
-4. Technologies Used
-   Angular 20+ (Standalone components)
-   RxJS for asynchronous operations
-   HttpClientModule for API calls
-   SCSS for styling
-   LocalStorage for token and session management
-   Angular Material (Dialog, Card, Form Field, Button)
-   Angular Signals for reactive state management
-   TypeScript, HTML, SCSS
-   FetchApiDataService for API integration
-
-Add MovieCard component with movie fetching and responsive layout:
-
-- Created a new standalone component named MovieCard.
-- Used the FetchApiDataService to fetch all movies from the API and display them dynamically.
-- Implemented Angular Material components like MatCard for the movie layout and design.
-- Added a scrollable movie grid layout to ensure the movie cards are responsive and user-friendly.
-- Used \*ngFor to iterate through the list of movies and display each movie’s title, image, and description.
-- Included a close button and dialog functionality for improved user interaction.
-
-Add Welcome Page, Routing, and Initial Design:
-
-- Created a new standalone WelcomePage component for the landing page.
-- Implemented Sign Up and Login dialogs using Angular Material.
-- Added routes for '/welcome' and '/movies' with default redirect.
-- Updated AppComponent to include RouterOutlet for dynamic routing.
-- Designed a responsive, centered welcome page with animated floating movie icons.
-- Styled buttons, headings, and informational text for a clean, modern UI.
-- Ensured all elements are visually appealing and maintain a consistent color palette.
-
-when I update on this file I must to do this to update on https://sagunanathani.github.io/myFlix-Angular-client/
+📦 Deployment to GitHub Pages
+When you update your project, run these commands to rebuild and deploy your latest version:
 
 ng build --configuration production --base-href=/myFlix-Angular-client/
 cd dist/myFlix-Angular-client
 git add .
 git commit -m "Update site"
 git push -f origin gh-pages
+
+Your site will be available at:
+🌐 https://sagunanathani.github.io/myFlix-Angular-client/
+
+🧠 Documentation
+Documentation for this project was created using JSDoc (for the API) and TypeDoc (for the Angular client)
+as part of the CareerFoundry Achievement tasks.
+
+🧩 TypeDoc (Angular Client)
+Generates documentation for Angular TypeScript files.
+
+Command used:
+🛠️ Install TypeDoc
+npm install --save-dev typedoc
+
+🧾 Generate Documentation
+Run this command to generate docs for the Angular app:
+npx typedoc --out docs ./src
+npx typedoc
+
+🌍 View Documentation
+After generation, open the file:
+/docs/index.html
+in your browser or using Live Server (right-click → “Open with Live Server” in VS Code).
+
+Output directory: /docs
+Covers:
+App
+WelcomePage
+UserRegistrationForm
+UserLoginForm
+MovieCard
+FetchApiDataService
+
+⚙️ JSDoc (Node.js API)
+Generates API documentation from code comments.
+
+Command used:
+Install JSDoc - npm install --save-dev jsdoc
+Generate Documentation
+If you have a jsdoc.json file in main folder, run:
+npx jsdoc -c jsdoc.json
+Or directly:
+npx jsdoc ./index.js -d out
+
+🌍 View Documentation
+After generation, open the file:
+/out/index.html
+in your browser to view the API documentation.
+
+Output directory: /out
+Covers:
+Movie endpoints
+User routes
+Authentication
+Data models and middleware
+
+🧾 Output Folders
+Tool Folder Description
+TypeDoc /docs Angular Client Documentation
+JSDoc /out Node.js API Documentation
+
+👩‍💻 Author
+Saguna Nathani
+CareerFoundry Full-Stack Web Development Achievement
+📅 Version: 1.0.0
+
+✅ Summary
+✔️ Created API documentation using JSDoc
+✔️ Created Angular documentation using TypeDoc
+✔️ Deployed Angular client to GitHub Pages
+✔️ Connected Angular frontend with hosted Render API
+✔️ Verified functionality and UI consistency
