@@ -105,3 +105,11 @@ Add Welcome Page, Routing, and Initial Design:
 - Designed a responsive, centered welcome page with animated floating movie icons.
 - Styled buttons, headings, and informational text for a clean, modern UI.
 - Ensured all elements are visually appealing and maintain a consistent color palette.
+
+when I update on this file I must to do this to update on https://sagunanathani.github.io/myFlix-Angular-client/
+
+ng build --configuration production --base-href=/myFlix-Angular-client/
+cd dist/myFlix-Angular-client
+git add .
+git commit -m "Update site"
+git push -f origin gh-pages
