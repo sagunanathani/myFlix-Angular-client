@@ -8,28 +8,30 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatDialog } from '@angular/material/dialog';
 
 import { FetchApiDataService } from './fetch-api-data.service';
 import { UserRegistrationForm } from './user-registration-form/user-registration-form';
 import { UserLoginForm } from './user-login-form/user-login-form';
-import { MatDialog } from '@angular/material/dialog';
+import { MovieCard} from './movie-card/movie-card';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   templateUrl: './app.html',
   styleUrls: ['./app.scss'],
-  imports: [
-    HttpClientModule,
-    CommonModule,
-    FormsModule,
-    MatInputModule,
-    MatButtonModule,
-    MatCardModule,
-    MatFormFieldModule,
-    MatDialogModule,
-    MatSnackBarModule
-  ]
+imports: [
+  HttpClientModule,
+  CommonModule,
+  FormsModule,
+  MatInputModule,
+  MatButtonModule,
+  MatCardModule,
+  MatFormFieldModule,
+  MatDialogModule,
+  MatSnackBarModule,
+]
+
 })
 export class App implements OnInit {
   protected readonly title = signal('myflix-angular-client');
@@ -71,6 +73,13 @@ export class App implements OnInit {
       }
     });
   }
+
+  openMoviesDialog(): void {
+  this.dialog.open(MovieCard, {
+    width: '80%',
+    height: '80%'
+  });
+}
 
   getAllMovies(): void {
     this.loading.set(true);

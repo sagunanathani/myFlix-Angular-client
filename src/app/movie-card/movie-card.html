@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<div class="movie-dialog-header">
+  <h2>All Movies</h2>
+  <button mat-icon-button (click)="closeDialog()" aria-label="Close">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<div class="movie-dialog-container">
+  <div class="movie-grid">
+    <mat-card *ngFor="let movie of movies" class="movie-card">
+      <mat-card-header>
+        <mat-card-title>{{ movie.Title }}</mat-card-title>
+      </mat-card-header>
+
+      <img mat-card-image [src]="movie.ImagePath" alt="{{ movie.Title }}" />
+
+      <mat-card-content>
+        <p>{{ movie.Description }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
