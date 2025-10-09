@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Optional  } from '@angular/core';
 import { FetchApiDataService } from '../fetch-api-data.service';
 import { MatDialogRef } from '@angular/material/dialog';
 import { CommonModule, NgFor } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-movie-card',
@@ -24,7 +25,8 @@ export class MovieCard implements OnInit {
 
   constructor(
     public fetchApiData: FetchApiDataService,
-    public dialogRef: MatDialogRef<MovieCard>
+    @Optional() public dialogRef: MatDialogRef<MovieCard>,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -42,6 +44,9 @@ export class MovieCard implements OnInit {
   }
 
   closeDialog(): void {
-    this.dialogRef.close();
+    if (this.dialogRef) {
+      this.dialogRef.close();
+    }
+     this.router.navigate(['/welcome']);
   }
 }

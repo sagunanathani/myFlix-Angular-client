@@ -86,3 +86,22 @@ Backend API hosted on Render: https://myflix-movie-api-2r07.onrender.com
    Angular Signals for reactive state management
    TypeScript, HTML, SCSS
    FetchApiDataService for API integration
+
+Add MovieCard component with movie fetching and responsive layout:
+
+- Created a new standalone component named MovieCard.
+- Used the FetchApiDataService to fetch all movies from the API and display them dynamically.
+- Implemented Angular Material components like MatCard for the movie layout and design.
+- Added a scrollable movie grid layout to ensure the movie cards are responsive and user-friendly.
+- Used \*ngFor to iterate through the list of movies and display each movie’s title, image, and description.
+- Included a close button and dialog functionality for improved user interaction.
+
+Add Welcome Page, Routing, and Initial Design:
+
+- Created a new standalone WelcomePage component for the landing page.
+- Implemented Sign Up and Login dialogs using Angular Material.
+- Added routes for '/welcome' and '/movies' with default redirect.
+- Updated AppComponent to include RouterOutlet for dynamic routing.
+- Designed a responsive, centered welcome page with animated floating movie icons.
+- Styled buttons, headings, and informational text for a clean, modern UI.
+- Ensured all elements are visually appealing and maintain a consistent color palette.

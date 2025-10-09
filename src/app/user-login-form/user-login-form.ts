@@ -6,6 +6,7 @@ import { MatInputModule } from "@angular/material/input";
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-user-login-form',
@@ -20,6 +21,7 @@ export class UserLoginForm {
   constructor(
     public fetchApiData: FetchApiDataService,
     public dialogRef: MatDialogRef<UserLoginForm>,
+    private router: Router,
     public snackBar: MatSnackBar
   ) {}
 
@@ -30,6 +32,7 @@ export class UserLoginForm {
         localStorage.setItem('token', result.token);
         this.dialogRef.close(); // Close dialog on success
         this.snackBar.open('Login successful!', 'OK', { duration: 2000 });
+        this.router.navigate(['movies']); // go to movie page
       },
       error: (err) => {
         console.error('Login error:', err);

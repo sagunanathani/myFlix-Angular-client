@@ -1,3 +1,34 @@
+.movie-dialog-container {
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); // flexible columns
+  gap: 1.5rem; // space between rows and columns
+  justify-items: center; // center cards in the column
+}
+
+.movie-card {
+  width: 100%;
+  max-width: 300px; // max size of card
+  transition: transform 0.2s ease-in-out;
+}
+
+.movie-card:hover {
+  transform: scale(1.03);
+}
+
+/* Fix image size for all movie cards */
+.movie-card img {
+  width: 100%; // full width of card
+  height: 300px; // fixed height
+  object-fit: cover; // crop and maintain aspect ratio
+  border-radius: 4px; // optional: rounded corners
+}
+
 .movie-dialog-header {
   display: flex;
   justify-content: space-between;
@@ -13,26 +44,4 @@
 .movie-dialog-header h2 {
   margin: 0;
   font-size: 1.5rem;
-}
-
-.movie-dialog-container {
-  max-height: 75vh;
-  overflow-y: auto;
-  padding: 1rem;
-}
-
-.movie-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1rem;
-}
-
-.movie-card {
-  max-width: 300px;
-  margin: auto;
-  transition: transform 0.2s ease-in-out;
-}
-
-.movie-card:hover {
-  transform: scale(1.03);
 }
