@@ -25,6 +25,15 @@
       {
         "label": "off"
       }
+    ],
+    "disown-opener": "off",
+    "compat-api/html": [
+      "default",
+      {
+        "ignore": [
+          "input[autocapitalize]"
+        ]
+      }
     ]
   }
 }
