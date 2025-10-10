@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <div class="main-page">
   <!-- Floating movie icons -->
   <div class="floating-icons">
@@ -24,6 +25,12 @@
     </button>
     <button mat-raised-button color="accent" (click)="openUserLoginDialog()">Login</button>
   </div>
+
+  <!-- Show Profile button only after login -->
+  <!-- Only visible after login -->
+  <button mat-raised-button color="warn" *ngIf="isLoggedIn()" (click)="goToProfile()">
+    Go to Profile
+  </button>
 
   <p class="footer-note">Built with ❤️ using Angular and Angular Material</p>
 </div>

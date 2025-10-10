@@ -52,18 +52,27 @@ export class UserLoginForm {
    * On error, shows an error snackbar.
    */
   loginUser(): void {
-    this.fetchApiData.userLogin(this.userData).subscribe({
-      next: (result) => {
-        localStorage.setItem('user', JSON.stringify(result.user));
-        localStorage.setItem('token', result.token);
-        this.dialogRef.close(); // Close dialog on success
-        this.snackBar.open('Login successful!', 'OK', { duration: 2000 });
-        this.router.navigate(['movies']); // go to movie page
-      },
-      error: (err) => {
-        console.error('Login error:', err);
-        this.snackBar.open('Invalid username or password', 'OK', { duration: 2000 });
-      }
-    });
-  }
+    // Clear previous login info
+/*   localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  console.log('Sending login payload:', this.userData);
+  if (!this.userData.username || !this.userData.password) {
+    this.snackBar.open('Please enter username and password', 'OK', { duration: 2000 });
+    return;
+  } */
+
+  this.fetchApiData.userLogin(this.userData).subscribe({
+    next: (result) => {
+      localStorage.setItem('token', result.token);
+      localStorage.setItem('user', JSON.stringify(result.user));
+      this.dialogRef.close();
+      this.snackBar.open('Login successful!', 'OK', { duration: 2000 });
+      this.router.navigate(['movies']);
+    },
+    error: (err) => {
+      console.error('Login error:', err);
+      this.snackBar.open('Invalid username or password', 'OK', { duration: 2000 });
+    }
+  });
+}
 }

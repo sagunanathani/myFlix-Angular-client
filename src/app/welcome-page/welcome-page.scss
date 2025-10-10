@@ -116,3 +116,16 @@
     z-index: 1;
   }
 }
+
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+
+  button {
+    width: 200px;
+    font-weight: 500;
+  }
+}

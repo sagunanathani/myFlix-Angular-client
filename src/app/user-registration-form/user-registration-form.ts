@@ -60,6 +60,9 @@ export class UserRegistrationForm implements OnInit {
    * On error, displays an error message in a snackbar.
    */
   registerUser(): void {
+      // Clear old data
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
     this.fetchApiData.userRegistration(this.userData).subscribe({
       next: (result) => {
         this.dialogRef.close();

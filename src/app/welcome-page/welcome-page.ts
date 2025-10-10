@@ -1,52 +1,41 @@
-/**
- * WelcomePage Component
- *
- * Displays the welcome page of the myFlix Angular app.
- * Provides buttons to open the user registration and login dialogs.
- *
- * Author: Saguna Nathani
- * Version: 1.0.0
- */
 
 import { Component } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { UserRegistrationForm } from '../user-registration-form/user-registration-form';
 import { UserLoginForm } from '../user-login-form/user-login-form';
 
-/**
- * Component class for the welcome page.
- */
 @Component({
   selector: 'app-welcome-page',
   standalone: true,
-  imports: [CommonModule, MatDialogModule, MatButtonModule],
+  imports: [CommonModule, MatButtonModule],
   templateUrl: './welcome-page.html',
   styleUrls: ['./welcome-page.scss']
 })
 export class WelcomePage {
-  /**
-   * Creates an instance of WelcomePage.
-   * @param dialog Material Dialog service for opening registration and login dialogs
-   */
-  constructor(public dialog: MatDialog) {}
+  constructor(public dialog: MatDialog, private router: Router) {}
 
-  /**
-   * Opens the user registration dialog.
-   */
-  openUserRegistrationDialog(): void {
-    this.dialog.open(UserRegistrationForm, {
-      width: '280px'
-    });
+  // Check if user is logged in
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem('token');
   }
 
-  /**
-   * Opens the user login dialog.
-   */
+  // Navigate to profile page
+  goToProfile(): void {
+    if (this.isLoggedIn()) {
+      this.router.navigate(['/profile']);
+    } else {
+      alert('Please login first.');
+    }
+  }
+
+  openUserRegistrationDialog(): void {
+    this.dialog.open(UserRegistrationForm, { width: '280px' });
+  }
+
   openUserLoginDialog(): void {
-    this.dialog.open(UserLoginForm, {
-      width: '280px'
-    });
+    this.dialog.open(UserLoginForm, { width: '280px' });
   }
 }

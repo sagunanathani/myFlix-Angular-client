@@ -18,6 +18,31 @@
       <mat-card-content>
         <p>{{ movie.Description }}</p>
       </mat-card-content>
+
+      <mat-card-actions>
+        <!-- Genre Dialog -->
+        <button class="genre-btn" (click)="openGenreDialog(movie.Genre.Name)">Genre</button>
+
+        <!-- Director Dialog -->
+        <button mat-stroked-button color="accent" (click)="openDirectorDialog(movie.Director.Name)">
+          Director
+        </button>
+
+        <!-- Details Dialog -->
+        <button class="details-btn" (click)="openDetailsDialog(movie)">Details</button>
+
+        <!-- Favorite Toggle -->
+        <button
+          mat-icon-button
+          [ngClass]="{ favorite: isFavorite(movie._id) }"
+          (click)="toggleFavorite(movie)"
+          aria-label="Add to favorites"
+        >
+          <mat-icon>
+            {{ isFavorite(movie._id) ? 'favorite' : 'favorite_border' }}
+          </mat-icon>
+        </button>
+      </mat-card-actions>
     </mat-card>
   </div>
 </div>
