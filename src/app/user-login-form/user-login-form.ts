@@ -1,11 +1,14 @@
 /**
  * UserLoginForm Component
  *
- * Handles user login via a dialog form.
- * Provides input fields for username and password, and manages login submission.
+ * Handles user login functionality via a dialog form.
+ * Provides input fields for username and password, manages login submission,
+ * authentication, and redirects the user upon successful login.
  *
- * Author: Saguna Nathani
+ * @remarks
  * Version: 1.0.0
+ * Author: Saguna Nathani
+ * Part of myFlix Angular Client project.
  */
 
 import { Component, Input } from '@angular/core';
@@ -19,7 +22,8 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 /**
- * Component class for the user login form.
+ * Component for handling user login.
+ * Includes form submission, token storage, and navigation to the movie list.
  */
 @Component({
   selector: 'app-user-login-form',
@@ -28,15 +32,15 @@ import { Router } from '@angular/router';
   styleUrls: ['./user-login-form.scss']
 })
 export class UserLoginForm {
-  /** Object storing the user input data for login */
+  /** Stores the user input for login credentials */
   @Input() userData = { username: '', password: '' };
 
   /**
    * Creates an instance of UserLoginForm.
-   * @param fetchApiData Service to interact with the myFlix API
-   * @param dialogRef Reference to the login dialog
-   * @param router Angular Router for navigation
-   * @param snackBar Material snack bar for notifications
+   * @param fetchApiData - Service used to make API calls to the backend
+   * @param dialogRef - Reference to the open login dialog
+   * @param router - Angular router used for page navigation
+   * @param snackBar - Material snackbar service for notifications
    */
   constructor(
     public fetchApiData: FetchApiDataService,
@@ -46,33 +50,26 @@ export class UserLoginForm {
   ) {}
 
   /**
-   * Submits the login form.
-   * On success, saves the token and user info in localStorage, closes the dialog,
-   * shows a snackbar notification, and navigates to the movies page.
-   * On error, shows an error snackbar.
+   * Submits the user login request.
+   *
+   * - Sends the login credentials to the backend.
+   * - Stores the returned token and user data in `localStorage`.
+   * - Closes the dialog and navigates to the movies page upon success.
+   * - Displays an error message if login fails.
    */
   loginUser(): void {
-    // Clear previous login info
-/*   localStorage.removeItem('token');
-  localStorage.removeItem('user');
-  console.log('Sending login payload:', this.userData);
-  if (!this.userData.username || !this.userData.password) {
-    this.snackBar.open('Please enter username and password', 'OK', { duration: 2000 });
-    return;
-  } */
-
-  this.fetchApiData.userLogin(this.userData).subscribe({
-    next: (result) => {
-      localStorage.setItem('token', result.token);
-      localStorage.setItem('user', JSON.stringify(result.user));
-      this.dialogRef.close();
-      this.snackBar.open('Login successful!', 'OK', { duration: 2000 });
-      this.router.navigate(['movies']);
-    },
-    error: (err) => {
-      console.error('Login error:', err);
-      this.snackBar.open('Invalid username or password', 'OK', { duration: 2000 });
-    }
-  });
-}
+    this.fetchApiData.userLogin(this.userData).subscribe({
+      next: (result) => {
+        localStorage.setItem('token', result.token);
+        localStorage.setItem('user', JSON.stringify(result.user));
+        this.dialogRef.close();
+        this.snackBar.open('Login successful!', 'OK', { duration: 2000 });
+        this.router.navigate(['movies']);
+      },
+      error: (err) => {
+        console.error('Login error:', err);
+        this.snackBar.open('Invalid username or password', 'OK', { duration: 2000 });
+      }
+    });
+  }
 }

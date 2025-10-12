@@ -1,11 +1,14 @@
 /**
  * UserRegistrationForm Component
  *
- * Handles user registration via a dialog form.
- * Provides input fields for username, password, email, and birthday, and submits the form to the API.
+ * Handles new user registration via a dialog form.
+ * Allows users to input a username, password, email, and birthday,
+ * then submits the data to the backend API for account creation.
  *
- * Author: Saguna Nathani
+ * @remarks
  * Version: 1.0.0
+ * Author: Saguna Nathani
+ * Part of myFlix Angular Client project.
  */
 
 import { Component, OnInit, Input } from '@angular/core';
@@ -19,7 +22,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
 /**
- * Component class for the user registration form.
+ * Component class for user registration.
+ * Includes input validation, dialog interaction, and API integration.
  */
 @Component({
   selector: 'app-user-registration-form',
@@ -36,35 +40,40 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 })
 export class UserRegistrationForm implements OnInit {
 
-  /** Object storing user input data for registration */
+  /** Object holding the user's registration data */
   @Input() userData = { username: '', password: '', email: '', birthday: '' };
 
   /**
    * Creates an instance of UserRegistrationForm.
-   * @param fetchApiData Service to interact with the myFlix API
-   * @param dialogRef Reference to the registration dialog
-   * @param snackBar Material snack bar for notifications
+   * @param fetchApiData - Service for API communication
+   * @param dialogRef - Reference to the registration dialog
+   * @param snackBar - Angular Material snackbar for displaying notifications
    */
   constructor(
     public fetchApiData: FetchApiDataService,
     public dialogRef: MatDialogRef<UserRegistrationForm>,
     public snackBar: MatSnackBar
-  ) { }
+  ) {}
 
-  /** Angular lifecycle hook: runs on component initialization */
+  /** Lifecycle hook: called once when component initializes */
   ngOnInit(): void {}
 
   /**
-   * Sends the registration form data to the backend API.
-   * On success, closes the dialog and shows a success snackbar.
-   * On error, displays an error message in a snackbar.
+   * Submits user registration data to the backend API.
+   * On success:
+   * - Closes the dialog window
+   * - Displays a success message
+   *
+   * On error:
+   * - Displays the detailed error message from the API, if available
+   * - Shows a general error snackbar otherwise
    */
   registerUser(): void {
-      // Clear old data
-  localStorage.removeItem('token');
-  localStorage.removeItem('user');
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+
     this.fetchApiData.userRegistration(this.userData).subscribe({
-      next: (result) => {
+      next: () => {
         this.dialogRef.close();
         this.snackBar.open('User registered successfully!', 'OK', { duration: 2000 });
       },

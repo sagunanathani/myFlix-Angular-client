@@ -1,7 +1,18 @@
 # 🎬 myFlix Angular Client
 
+**Author:** Saguna Nathani  
+**Version:** 1.0.0
+
+This Angular single-page application (SPA) is the client-side interface for the **myFlix Movie API**.
 A modern Angular frontend for the **myFlix Movie App**, which interacts with a REST API backend to display movies, directors, genres, and user data.  
 This client allows users to register, log in, manage their favorite movies, and explore detailed movie information.
+
+It allows users to:
+
+- Register and log in securely
+- Browse and view detailed movie information
+- Add or remove favorite movies
+- Manage their user profiles
 
 ---
 
@@ -131,6 +142,7 @@ npm install --save-dev typedoc
 Run this command to generate docs for the Angular app:
 npx typedoc --out docs ./src
 npx typedoc
+npx http-server ./docs
 
 🌍 View Documentation
 After generation, open the file:
