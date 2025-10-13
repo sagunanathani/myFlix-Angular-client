@@ -197,3 +197,24 @@ CareerFoundry Full-Stack Web Development Achievement
 ✔️ Deployed Angular client to GitHub Pages
 ✔️ Connected Angular frontend with hosted Render API
 ✔️ Verified functionality and UI consistency
+
+Next time when rebuild this steps:-
+
+1️⃣ Build for production
+ng build --configuration production
+This generates the dist/ folder with optimized files.
+Important: Check which subfolder is inside dist/. Usually it’s named after your project, e.g., dist/myFlix-Angular-client/.
+Sometimes, Angular creates a browser/ folder inside that, depending on your Angular version.
+
+2️⃣ Deploy from the main dist folder
+npx angular-cli-ghpages --dir=dist/myFlix-Angular-client
+This is usually enough for standard Angular apps.
+It pushes your files to the gh-pages branch automatically.
+
+3️⃣ Deploy from the browser folder (optional)
+npx angular-cli-ghpages --dir=dist/myFlix-Angular-client/browser
+Only needed if your Angular version (v13+) or workspace configuration creates a browser subfolder inside dist.
+Otherwise, it’s redundant and might even overwrite the previous deployment.
+
+✅ Key tip for next time:
+Before running npx angular-cli-ghpages, always check which folder actually contains the index.html after build. Deploy that folder, not just dist/.
